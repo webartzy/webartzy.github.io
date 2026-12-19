@@ -2,11 +2,11 @@
 <html lang="en" dir="ltr" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Artzy · AI video creator, KOL manager, builder</title>
-<meta name="description" content="Artzy (@heyartzy): AI video creator, KOL manager and builder. Trusted by Ledger and NabuLines. Videos, builds, collabs and consultation in English and Persian.">
-<meta property="og:title" content="Artzy · AI video creator, KOL manager, builder">
-<meta property="og:description" content="AI films, KOL campaigns and tools across AI and web3. Trusted by Ledger and NabuLines.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artzy · Creator, influencer marketing, AI and automation</title>
+<meta name="description" content="Artzy (@heyartzy): creator, influencer marketing and AI automation. Trusted by Ledger and NabuLines. In Persian: consultation on AI, automation and creative thinking.">
+<meta property="og:title" content="Artzy · Creator, influencer marketing, AI and automation">
+<meta property="og:description" content="Influencer campaigns, AI tools and automation for companies. Trusted by Ledger and NabuLines.">
 <meta property="og:image" content="https://webartzy.github.io/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;700;900&display=swap">
 <style>
-/* One column, link-hub first. Matte black, one acid-yellow accent, HUD corners. Both languages live in the markup; html[data-lang] shows one. */
+/* One static column (no motion). English = portfolio and collabs. Persian = consultation brand on AI, automation and creative thinking.
+   Both languages live in the markup; html[data-lang] shows one. .en-only / .fa-only hide whole blocks. */
 :root{
   --bg:#08080a; --panel:#111114; --panel-2:#17171b; --line:#26262c;
   --text:#ececec; --muted:#8d8d96; --acc:#f2e205; --acc-ink:#0b0b0b; --cyan:#41e2d4;
@@ -27,17 +28,16 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--head);-webkit-font-smoothing:antialiased;
   background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:44px 44px;background-attachment:fixed}
-html[data-lang="fa"] body{font-family:var(--fa);line-height:1.85}
+  background-size:44px 44px}
+html[data-lang="fa"] body{font-family:var(--fa);line-height:1.9}
 a{color:inherit}
 img{display:block;max-width:100%}
 p,h1,h2,h3{margin:0}
 h1,h2,h3{text-wrap:balance}
 html[data-lang="en"] [lang="fa"]:not(html),html[data-lang="fa"] [lang="en"]:not(html){display:none !important}
-html[data-lang="en"] .fa-only{display:none !important}
+html[data-lang="en"] .fa-only,html[data-lang="fa"] .en-only{display:none !important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
 .wrap{max-width:660px;margin:0 auto;padding:18px 18px 56px}
@@ -49,8 +49,7 @@ html[data-lang="fa"] .mono{font-family:var(--fa);letter-spacing:0;text-transform
 /* top bar */
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:4px 26px}
 .logo{font-family:var(--mono);font-weight:600;font-size:14px;text-decoration:none;direction:ltr}
-.logo i{font-style:normal;color:var(--acc);animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+.logo i{font-style:normal;color:var(--acc)}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel);direction:ltr}
 .lang button{border:0;background:transparent;color:var(--muted);font:600 12px var(--mono);padding:6px 12px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
@@ -64,25 +63,23 @@ html[data-lang="fa"] .mono{font-family:var(--fa);letter-spacing:0;text-transform
 
 /* profile */
 .profile{display:grid;justify-items:center;text-align:center;gap:14px;padding-bottom:22px}
-.pfp{position:relative;width:132px;aspect-ratio:1;border-radius:22px;overflow:hidden;border:2px solid var(--acc);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line)}
-.pfp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.pfp .l,.pfp .r{opacity:0}
-.pfp .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.pfp{width:132px;aspect-ratio:1;border-radius:22px;overflow:hidden;border:2px solid var(--acc);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line)}
+.pfp img{width:100%;height:100%;object-fit:cover}
 .status{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
-.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
 h1{font:700 clamp(44px,11vw,68px)/.9 var(--head);letter-spacing:-.03em;text-transform:uppercase;direction:ltr}
 h1 span{color:var(--acc)}
 .role{font-weight:600;font-size:16px}
 .bio{color:var(--muted);max-width:46ch;font-size:16px}
 .socials{display:flex;gap:10px}
-.socials a{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:border-color .2s,color .2s}
+.socials a{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .socials a:hover{border-color:var(--acc);color:var(--acc)}
 .socials svg{width:18px;height:18px;fill:currentColor}
 
 /* link stack */
 .links{display:grid;gap:10px}
-.link{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
-.link:hover{border-color:var(--acc);transform:translateY(-2px)}
+.link{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none}
+.link:hover{border-color:var(--acc)}
 .link .n{font-family:var(--mono);font-size:11px;color:var(--acc);min-width:22px;direction:ltr}
 .link .t{flex:1;min-width:0}
 .link b{display:block;font-weight:600;font-size:17px;line-height:1.25}
@@ -96,9 +93,10 @@ html[dir="rtl"] .link .go{transform:scaleX(-1)}
 /* sections */
 section{padding-top:52px;display:grid;gap:18px}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
-.sh h2{font:700 clamp(24px,5vw,30px)/1.1 var(--head);letter-spacing:-.01em}
+.sh h2{font:700 clamp(24px,5vw,30px)/1.15 var(--head);letter-spacing:-.01em}
 html[data-lang="fa"] .sh h2{font-family:var(--fa);font-weight:900;letter-spacing:0}
 .sh .mono{color:var(--acc)}
+.lead{color:var(--muted);font-size:16px}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
@@ -106,79 +104,93 @@ html[data-lang="fa"] .sh h2{font-family:var(--fa);font-weight:900;letter-spacing
 .stat b{font:700 clamp(20px,4.6vw,26px)/1.1 var(--head);direction:ltr}
 .stat span{color:var(--muted);font-size:12px;line-height:1.35}
 
-/* trusted by logo wall */
+/* trusted by */
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:8px}
 .logo-t{display:grid;justify-items:center;align-content:center;gap:10px;padding:20px 12px 14px;text-align:center;min-height:104px}
 .logo-t img{height:var(--h,22px);width:auto;max-width:100%;opacity:.92}
-.logo-t:hover img{opacity:1}
 .logo-t span{font-size:12px;color:var(--muted);line-height:1.3}
-/* work */
+
+/* views (Persian) */
+.views{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.views li{padding:18px 20px;font-size:17px;font-weight:500;line-height:1.7}
+.views li b{color:var(--acc);font-weight:700}
+
+/* work (English) */
 .filters{display:flex;flex-wrap:wrap;gap:6px}
-.filters button{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
-html[data-lang="fa"] .filters button{font-family:var(--fa);font-size:13px;letter-spacing:0;padding-block:5px}
+.filters button{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
 .work{display:grid;gap:8px}
-.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:14px 16px;text-decoration:none;transition:border-color .2s}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:14px 16px;text-decoration:none}
 .item:hover{border-color:var(--acc)}
-.item .d{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:4px;min-width:64px;direction:ltr;text-align:start}
+.item .d{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:4px;min-width:64px}
 .item h3{font-size:16px;font-weight:600;line-height:1.3}
 .item p{grid-column:2;color:var(--muted);font-size:14px;line-height:1.5}
 .item .s{font-family:var(--mono);font-size:10px;text-transform:uppercase;padding:3px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-html[data-lang="fa"] .item .s{font-family:var(--fa);font-size:12px;text-transform:none}
 .item .s.hi{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .svc{padding:18px;display:grid;gap:8px;align-content:start}
-.svc .k{font-family:var(--mono);font-size:11px;color:var(--acc)}
+.svc .k{font-family:var(--mono);font-size:11px;color:var(--acc);direction:ltr;text-align:start}
 .svc h3{font-size:18px;font-weight:700}
 .svc p{color:var(--muted);font-size:14px}
 
-/* experience */
+/* experience (English) */
 .xp{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
 .xp li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px;padding:14px 2px;border-bottom:1px solid var(--line)}
 .xp .w{font-family:var(--mono);font-size:11px;color:var(--acc);padding-top:4px}
 .xp b{font-weight:600}
 .xp span{color:var(--muted);font-size:14px}
 
-/* contact */
-.contact{padding:26px;display:grid;gap:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
-.contact h2{font:700 clamp(28px,6vw,40px)/1.05 var(--head);letter-spacing:-.02em}
-html[data-lang="fa"] .contact h2{font-family:var(--fa);font-weight:900;letter-spacing:0}
-.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.mail a{font:600 clamp(18px,4.4vw,24px) var(--mono);text-decoration:none;border-bottom:2px solid var(--acc);word-break:break-all;direction:ltr}
-.copy{font:600 11px var(--mono);padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
-html[data-lang="fa"] .copy{font-family:var(--fa);font-size:13px;padding-block:5px}
-.copy:hover{border-color:var(--acc)}
+/* reviews */
+.revs{display:grid;gap:8px}
+.rev{padding:18px 20px;display:grid;gap:8px}
+.rev p{font-size:16px}
+.rev small{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
 
-/* consultation form (Persian side only) */
-.consult{padding:24px;display:grid;gap:16px}
-.consult form{display:grid;gap:12px}
+/* forms */
+.box{padding:24px;display:grid;gap:16px}
+form{display:grid;gap:12px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .field{display:grid;gap:6px}
 .field label{font-size:14px;color:var(--muted)}
-.field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
 .field textarea{min-height:110px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc)}
-.ltr-input{direction:ltr;text-align:right}
+.ltr-input{direction:ltr;text-align:start}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--acc)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.send{justify-self:start;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font:700 15px var(--fa);padding:13px 22px;cursor:pointer}
+.send{justify-self:start;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-family:inherit;font-weight:700;font-size:15px;padding:13px 22px;cursor:pointer;min-height:44px}
 .send[disabled]{opacity:.6;cursor:progress}
 .note{font-size:14px;min-height:1.5em}
 .note.ok{color:var(--cyan)}
 .note.err{color:#ff6b6b}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps li{padding:14px;display:grid;gap:4px;font-size:14px}
+.steps b{color:var(--acc);font-size:13px}
+
+/* contact */
+.contact{padding:26px;display:grid;gap:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.contact h2{font:700 clamp(28px,6vw,40px)/1.1 var(--head);letter-spacing:-.02em}
+html[data-lang="fa"] .contact h2{font-family:var(--fa);font-weight:900;letter-spacing:0}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mail a{font:600 clamp(18px,4.4vw,24px) var(--mono);text-decoration:none;border-bottom:2px solid var(--acc);word-break:break-all;direction:ltr}
+.copy{font:600 12px var(--mono);padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+html[data-lang="fa"] .copy{font-family:var(--fa);font-size:13px;padding-block:7px}
+.copy:hover{border-color:var(--acc)}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--muted);padding-top:40px}
 
 @media (max-width:560px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .services,.row2{grid-template-columns:1fr}
+  .services,.row2,.steps{grid-template-columns:1fr}
   .item{grid-template-columns:minmax(0,1fr) auto}
   .item .d{grid-column:1/-1;padding:0}
   .item p{grid-column:1/-1}
   .xp li{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo i{animation:none}.link,.item,.pfp img{transition:none}}
 </style>
 </head>
 <body>
@@ -193,18 +205,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
   </div>
 
   <header class="profile" id="top">
-    <div class="pfp" id="pfp">
-      <img class="c" src="assets/avatar.jpg" alt="Artzy">
-      <img class="l" src="assets/look-l.jpg" alt="">
-      <img class="r" src="assets/look-r.jpg" alt="">
-      <span class="scan"></span>
-    </div>
-    <span class="status mono"><span lang="en">Open for collabs</span><span lang="fa">آماده‌ی همکاری</span></span>
+    <div class="pfp"><img src="assets/avatar.jpg" alt="Artzy"></div>
+    <span class="status mono"><span lang="en">Open for collabs</span><span lang="fa">پذیرش مشاوره</span></span>
     <h1>Art<span>zy</span></h1>
-    <p class="role"><span lang="en">AI video creator · KOL manager · builder</span><span lang="fa">ویدیو با هوش مصنوعی · مدیر KOL · بیلدر</span></p>
+    <p class="role"><span lang="en">Creator · Influencer marketing · AI &amp; automation</span><span lang="fa">مشاور هوش مصنوعی، اتوماسیون و تفکر خلاق</span></p>
     <p class="bio">
-      <span lang="en">I turn new AI tools into videos people actually watch, run KOL campaigns for web3 brands, and build my own tools when the right one doesn't exist.</span>
-      <span lang="fa">ابزارهای جدید هوش مصنوعی رو به ویدیوهایی تبدیل می‌کنم که واقعاً دیده می‌شن، برای برندهای وب۳ کمپین KOL اجرا می‌کنم، و هر جا ابزار درستش نبود، خودم می‌سازمش.</span>
+      <span lang="en">I help companies reach the right people through creators, and I build AI tools and automations that give teams their time back.</span>
+      <span lang="fa">به آدم‌ها و کسب‌وکارها کمک می‌کنم کارهای تکراری رو با هوش مصنوعی خودکار کنن، ابزار درست رو پیدا کنن یا بسازن، و خلاق‌تر فکر کنن.</span>
     </p>
     <div class="socials">
       <a href="https://x.com/heyartzy" target="_blank" rel="noopener" aria-label="X @heyartzy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
@@ -213,77 +220,116 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
     </div>
   </header>
 
-  <nav class="links" aria-label="Links">
-    <a class="link hud main fa-only" href="#consult"><span class="n">00</span><span class="t"><b>رزرو مشاوره</b><small>برند شخصی، ویدیو با هوش مصنوعی، کمپین KOL</small></span><span class="go">→</span></a>
-    <a class="link hud" href="#contact"><span class="n">01</span><span class="t"><b><span lang="en">Work with me</span><span lang="fa">همکاری با برندها</span></b><small><span lang="en">Brand collabs, AI videos, KOL campaigns</span><span lang="fa">ویدیو برای برند، کالب، کمپین KOL</span></small></span><span class="go">→</span></a>
-    <a class="link hud" href="https://x.com/heyartzy/media" target="_blank" rel="noopener"><span class="n">02</span><span class="t"><b><span lang="en">Latest videos on X</span><span lang="fa">ویدیوهای جدید در X</span></b><small><span lang="en">New AI films and experiments go up here first</span><span lang="fa">فیلم‌ها و تست‌های جدید اول اینجا منتشر می‌شن</span></small></span><span class="go">↗</span></a>
-    <a class="link hud" href="#work"><span class="n">03</span><span class="t"><b><span lang="en">Selected work</span><span lang="fa">نمونه‌کارها</span></b><small><span lang="en">Films, builds and writing</span><span lang="fa">فیلم، پروژه و نوشته</span></small></span><span class="go">↓</span></a>
-    <a class="link hud" href="https://github.com/webartzy" target="_blank" rel="noopener"><span class="n">04</span><span class="t"><b><span lang="en">Open-source builds</span><span lang="fa">پروژه‌های اوپن‌سورس</span></b><small>github.com/webartzy</small></span><span class="go">↗</span></a>
-    <a class="link hud" href="https://ai-behavior-designer.vercel.app" target="_blank" rel="noopener"><span class="n">05</span><span class="t"><b>AI Behavior Designer</b><small><span lang="en">Try the live tool</span><span lang="fa">ابزار آنلاین رو امتحان کن</span></small></span><span class="go">↗</span></a>
+  <!-- English link stack -->
+  <nav class="links en-only" aria-label="Links">
+    <a class="link hud main" href="#contact"><span class="n">01</span><span class="t"><b>Work with me</b><small>Influencer campaigns, AI tools, brand collabs</small></span><span class="go">→</span></a>
+    <a class="link hud" href="https://x.com/heyartzy" target="_blank" rel="noopener"><span class="n">02</span><span class="t"><b>New posts on X</b><small>What I'm building and thinking about</small></span><span class="go">↗</span></a>
+    <a class="link hud" href="#work"><span class="n">03</span><span class="t"><b>Selected work</b><small>Builds, writing and projects</small></span><span class="go">↓</span></a>
+    <a class="link hud" href="https://github.com/webartzy" target="_blank" rel="noopener"><span class="n">04</span><span class="t"><b>Open-source builds</b><small>github.com/webartzy</small></span><span class="go">↗</span></a>
+    <a class="link hud" href="https://ai-behavior-designer.vercel.app" target="_blank" rel="noopener"><span class="n">05</span><span class="t"><b>AI Behavior Designer</b><small>Try the live tool</small></span><span class="go">↗</span></a>
+  </nav>
+
+  <!-- Persian link stack -->
+  <nav class="links fa-only" aria-label="لینک‌ها">
+    <a class="link hud main" href="#consult"><span class="n">01</span><span class="t"><b>رزرو مشاوره</b><small>اتوماسیون، ساخت ابزار، تفکر خلاق</small></span><span class="go">→</span></a>
+    <a class="link hud" href="#services"><span class="n">02</span><span class="t"><b>چه کمکی می‌کنم</b><small>چهار مسیر مشاوره</small></span><span class="go">↓</span></a>
+    <a class="link hud" href="#reviews"><span class="n">03</span><span class="t"><b>نظرات</b><small>تجربه‌ی کسایی که باهام کار کردن</small></span><span class="go">↓</span></a>
+    <a class="link hud" href="https://x.com/heyartzy" target="_blank" rel="noopener"><span class="n">04</span><span class="t"><b>پست‌های جدید در X</b><small>چیزهایی که می‌سازم و بهشون فکر می‌کنم</small></span><span class="go">↗</span></a>
   </nav>
 
   <div class="stats">
-    <div class="stat hud"><b>57</b><span><span lang="en">KOL campaigns managed</span><span lang="fa">کمپین KOL مدیریت‌شده</span></span></div>
+    <div class="stat hud"><b>57</b><span><span lang="en">influencer campaigns</span><span lang="fa">کمپین بازاریابی با اینفلوئنسرها</span></span></div>
     <div class="stat hud"><b>7.6M+</b><span><span lang="en">campaign views</span><span lang="fa">بازدید کمپین‌ها</span></span></div>
-    <div class="stat hud"><b>2021</b><span><span lang="en">in crypto since</span><span lang="fa">در کریپتو از</span></span></div>
-    <div class="stat hud"><b>Op3n</b><span><span lang="en">Ledger activation winner</span><span lang="fa">برنده‌ی اکتیویشن Ledger</span></span></div>
+    <div class="stat hud"><b>200+</b><span><span lang="en">creators worked with</span><span lang="fa">کریتور همکار</span></span></div>
+    <div class="stat hud"><b>2021</b><span><span lang="en">creating since</span><span lang="fa">تولید محتوا از</span></span></div>
   </div>
 
   <section aria-labelledby="tb">
-    <div class="sh"><h2 id="tb"><span lang="en">Trusted by</span><span lang="fa">مورد اعتماد</span></h2><span class="mono"><span lang="en">Brands &amp; programs</span><span lang="fa">برندها و برنامه‌ها</span></span></div>
+    <div class="sh"><h2 id="tb"><span lang="en">Trusted by</span><span lang="fa">مورد اعتماد</span></h2></div>
     <div class="logos" id="logos"></div>
   </section>
 
-  <section id="work" aria-labelledby="wk">
+  <!-- Persian: views -->
+  <section class="fa-only" aria-labelledby="vw">
+    <div class="sh"><h2 id="vw">دیدگاه من</h2></div>
+    <ul class="views">
+      <li class="hud"><b>اول مسئله، بعد ابزار.</b> ابزاری که یه مشکل واقعی رو حل نکنه، فقط یه ترند دیگه‌ست.</li>
+      <li class="hud"><b>هوش مصنوعی جای فکر کردن رو نمی‌گیره.</b> وقتت رو آزاد می‌کنه که روی کارهای مهم‌تر فکر کنی.</li>
+      <li class="hud"><b>کمتر، ولی دقیق‌تر.</b> یه اتوماسیون درست بیشتر از ده تا ابزار نیمه‌کاره ارزش داره.</li>
+    </ul>
+  </section>
+
+  <section id="services" aria-labelledby="sv">
+    <div class="sh"><h2 id="sv"><span lang="en">What I can do for you</span><span lang="fa">چه کمکی می‌کنم</span></h2></div>
+    <div class="services en-only">
+      <div class="svc hud"><span class="k">01</span><h3>Influencer campaigns</h3><p>The right creators, clear briefs, content review, posting schedule and reporting, end to end.</p></div>
+      <div class="svc hud"><span class="k">02</span><h3>AI automation &amp; tools</h3><p>I find the repetitive work in your team and automate it, or build the small tool you actually need.</p></div>
+      <div class="svc hud"><span class="k">03</span><h3>Creator collabs</h3><p>I use your product for real and explain it in my own voice. Always marked as sponsored.</p></div>
+      <div class="svc hud"><span class="k">04</span><h3>Creative direction</h3><p>Concepts, storyboards and short videos that tell your story clearly.</p></div>
+    </div>
+    <div class="services fa-only">
+      <div class="svc hud"><span class="k">01</span><h3>اتوماسیون با هوش مصنوعی</h3><p>کارهای تکراری تیم یا کسب‌وکارت رو پیدا می‌کنیم و خودکارشون می‌کنیم، تا وقت برای کارهای مهم‌تر بمونه.</p></div>
+      <div class="svc hud"><span class="k">02</span><h3>ساخت ابزار درست</h3><p>اگه ابزار آماده جواب نمی‌ده، ابزار مخصوص کار خودت رو طراحی می‌کنیم و می‌سازیم؛ ساده و کاربردی.</p></div>
+      <div class="svc hud"><span class="k">03</span><h3>تفکر خلاق</h3><p>یاد می‌گیری با کمک هوش مصنوعی ایده بسازی، مسئله رو از زاویه‌ی تازه ببینی و سریع‌تر تصمیم بگیری.</p></div>
+      <div class="svc hud"><span class="k">04</span><h3>هوش مصنوعی برای کسب‌وکار</h3><p>انتخاب ابزارهای درست برای تیمت، و یه نقشه‌ی ساده که بدونی از کجا شروع کنی.</p></div>
+    </div>
+  </section>
+
+  <!-- English: work -->
+  <section id="work" class="en-only" aria-labelledby="wk">
     <div class="sh">
-      <h2 id="wk"><span lang="en">Selected work</span><span lang="fa">نمونه‌کارها</span></h2>
+      <h2 id="wk">Selected work</h2>
       <div class="filters" role="group" aria-label="Filter">
-        <button type="button" data-f="all" aria-pressed="true"><span lang="en">All</span><span lang="fa">همه</span></button>
-        <button type="button" data-f="video" aria-pressed="false"><span lang="en">Video</span><span lang="fa">ویدیو</span></button>
-        <button type="button" data-f="build" aria-pressed="false"><span lang="en">Builds</span><span lang="fa">پروژه‌ها</span></button>
-        <button type="button" data-f="writing" aria-pressed="false"><span lang="en">Writing</span><span lang="fa">نوشته‌ها</span></button>
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="build" aria-pressed="false">Builds</button>
+        <button type="button" data-f="writing" aria-pressed="false">Writing</button>
+        <button type="button" data-f="video" aria-pressed="false">Video</button>
       </div>
     </div>
     <div class="work" id="workGrid"></div>
   </section>
 
-  <section id="services" aria-labelledby="sv">
-    <div class="sh"><h2 id="sv"><span lang="en">What I can make for you</span><span lang="fa">چه کاری برات انجام می‌دم</span></h2></div>
-    <div class="services">
-      <div class="svc hud"><span class="k">01</span><h3><span lang="en">AI video</span><span lang="fa">ویدیو با هوش مصنوعی</span></h3><p><span lang="en">Launch films, product stories and vertical cuts made with the newest video models. Written, prompted, directed and edited by me.</span><span lang="fa">فیلم معرفی، داستان محصول و نسخه‌های عمودی با جدیدترین مدل‌های ویدیو. نوشتن، پرامپت، کارگردانی و تدوین با خودم.</span></p></div>
-      <div class="svc hud"><span class="k">02</span><h3><span lang="en">KOL campaigns</span><span lang="fa">کمپین KOL</span></h3><p><span lang="en">The right creators, clear briefs, script and video review, posting schedule and reporting, end to end.</span><span lang="fa">پیدا کردن کریتورهای درست، بریف، بررسی اسکریپت و ویدیو، زمان‌بندی انتشار و گزارش، از اول تا آخر.</span></p></div>
-      <div class="svc hud"><span class="k">03</span><h3><span lang="en">Creator collabs</span><span lang="fa">همکاری به عنوان کریتور</span></h3><p><span lang="en">I use your product for real, then explain it in my own voice. Always marked as sponsored, only projects I'd use.</span><span lang="fa">محصولتون رو واقعاً استفاده می‌کنم و با صدای خودم معرفیش می‌کنم. همیشه با برچسب اسپانسر، فقط چیزی که خودم استفاده می‌کنم.</span></p></div>
-      <div class="svc hud"><span class="k">04</span><h3><span lang="en">AI demos &amp; tools</span><span lang="fa">دمو و ابزار AI</span></h3><p><span lang="en">Small working demos that show an idea in action, built fast and shared in public.</span><span lang="fa">دموهای کوچیک و کارکن که ایده رو در عمل نشون می‌دن، سریع ساخته می‌شن و عمومی منتشر می‌شن.</span></p></div>
-    </div>
-  </section>
-
-  <section id="experience" aria-labelledby="ex">
-    <div class="sh"><h2 id="ex"><span lang="en">Experience</span><span lang="fa">سابقه</span></h2></div>
+  <!-- English: experience -->
+  <section id="experience" class="en-only" aria-labelledby="ex">
+    <div class="sh"><h2 id="ex">Experience</h2></div>
     <ol class="xp">
-      <li><span class="w" dir="ltr">2022 – NOW</span><div><b>Artzy</b><br><span><span lang="en">AI creative and content creator. Videos, art, guides and tools, every day since ChatGPT launched.</span><span lang="fa">سازنده‌ی محتوا با هوش مصنوعی. ویدیو، آرت، آموزش و ابزار، هر روز از وقتی ChatGPT اومد.</span></span></div></li>
-      <li><span class="w" dir="ltr">2025 – NOW</span><div><b>NabuLines</b><br><span><span lang="en">KOL manager. 57 campaigns and 200+ KOLs: sourcing, briefs, content review, posting and payment follow-up.</span><span lang="fa">مدیر KOL. ۵۷ کمپین و بیش از ۲۰۰ KOL: پیدا کردن کریتور، بریف، بررسی محتوا، انتشار و پیگیری پرداخت.</span></span></div></li>
-      <li><span class="w" dir="ltr">2026 – NOW</span><div><b><span lang="en">Discord moderator</span><span lang="fa">مدیر دیسکورد</span></b><br><span><span lang="en">Moderator of an official web3 brand's Discord with 30K+ members: role management, anti-scam and security reminders, member support.</span><span lang="fa">مدیر دیسکورد رسمی یه برند وب۳ با بیش از ۳۰ هزار عضو: مدیریت رول‌ها، هشدارهای امنیتی و ضد کلاهبرداری، پشتیبانی اعضا.</span></span></div></li>
-      <li><span class="w" dir="ltr">UNTIL 2025</span><div><b>Base</b><br><span><span lang="en">Artist, inner circle and trusted video maker for the community.</span><span lang="fa">هنرمند، عضو اینر سرکل و ویدیومیکر مورد اعتماد کامیونیتی.</span></span></div></li>
-      <li><span class="w" dir="ltr">2021</span><div><b><span lang="en">Crypto</span><span lang="fa">کریپتو</span></b><br><span><span lang="en">Where it started. Self-custody believer.</span><span lang="fa">جایی که شروع شد. طرفدار سلف‌کاستدی.</span></span></div></li>
+      <li><span class="w">2021 – NOW</span><div><b>Artzy</b><br><span>Creator and builder. Posts, guides and small AI tools, shared in public.</span></div></li>
+      <li><span class="w">2025 – NOW</span><div><b>NabuLines</b><br><span>Influencer marketing manager. 57 campaigns with 200+ creators: sourcing, briefs, content review, launch and follow-up.</span></div></li>
+      <li><span class="w">2026 – NOW</span><div><b>Community moderator</b><br><span>Moderator for a global tech brand's community of 30K+ members: member support, roles and safety reminders.</span></div></li>
+      <li><span class="w">UNTIL 2025</span><div><b>Base</b><br><span>Artist and trusted video maker in the Base creator community.</span></div></li>
     </ol>
   </section>
 
-  <section id="contact" aria-labelledby="ct">
-    <div class="contact hud">
-      <span class="mono acc"><span lang="en">Brand collabs · AI videos · KOL campaigns</span><span lang="fa">همکاری با برند · ویدیو AI · کمپین KOL</span></span>
-      <h2 id="ct"><span lang="en">Let's make something</span><span lang="fa">بیا یه چیز خوب بسازیم</span></h2>
-      <p class="muted"><span lang="en">Tell me what you're launching and when. I reply to every real brief.</span><span lang="fa">بگو چی رو می‌خوای لانچ کنی و کی. به همه‌ی بریف‌های جدی جواب می‌دم.</span></p>
-      <div class="mail">
-        <a href="mailto:webartzy@gmail.com" id="mail">webartzy@gmail.com</a>
-        <button class="copy" id="copy" type="button"><span lang="en">Copy</span><span lang="fa">کپی</span></button>
-      </div>
+  <!-- Reviews (both languages) -->
+  <section id="reviews" aria-labelledby="rv">
+    <div class="sh"><h2 id="rv"><span lang="en">What people say</span><span lang="fa">نظرات</span></h2></div>
+    <div class="revs" id="revs"></div>
+    <div class="box hud">
+      <p class="muted"><span lang="en">Worked with me? Leave a short review. I read each one before it shows here.</span><span lang="fa">با هم کار کردیم؟ یه نظر کوتاه بنویس. هر نظر رو خودم می‌خونم و بعد از تأیید اینجا میاد.</span></p>
+      <form id="reviewForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="r-name"><span lang="en">Name</span><span lang="fa">اسم</span></label><input id="r-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="r-role"><span lang="en">Role or company (optional)</span><span lang="fa">سمت یا شرکت (اختیاری)</span></label><input id="r-role" name="role"></div>
+        </div>
+        <div class="field"><label for="r-text"><span lang="en">Your review</span><span lang="fa">نظرت</span></label><textarea id="r-text" name="review" required></textarea></div>
+        <label class="check"><input type="checkbox" id="r-ok" name="ok"><span><span lang="en">I'm fine with this review and my name being shown on this site.</span><span lang="fa">موافقم این نظر با اسمم روی سایت نمایش داده بشه.</span></span></label>
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <button class="send" type="submit"><span lang="en">Send review</span><span lang="fa">ارسال نظر</span></button>
+        <p class="note" role="status"></p>
+      </form>
     </div>
   </section>
 
+  <!-- Persian: consultation -->
   <section id="consult" class="fa-only" aria-labelledby="cs">
-    <div class="consult hud">
-      <div class="sh"><h2 id="cs">مشاوره</h2><span class="mono">پاسخ با خودم</span></div>
-      <p class="muted">برای برند شخصی، ساخت ویدیو با هوش مصنوعی یا راه‌اندازی کمپین KOL. فرم رو پر کن، خودم بهت پیام می‌دم.</p>
+    <div class="sh"><h2 id="cs">رزرو مشاوره</h2></div>
+    <p class="lead">برای اتوماسیون کارها، ساخت ابزار مخصوص خودت، یا اینکه یاد بگیری با هوش مصنوعی خلاق‌تر فکر کنی.</p>
+    <ol class="steps">
+      <li class="hud"><b>۱</b>فرم رو پر می‌کنی</li>
+      <li class="hud"><b>۲</b>یه گفتگوی کوتاه برای شناخت مسئله</li>
+      <li class="hud"><b>۳</b>جلسه‌ی مشاوره و یه نقشه‌ی عملی</li>
+    </ol>
+    <div class="box hud">
       <form id="consultForm" novalidate>
         <div class="row2">
           <div class="field"><label for="f-name">اسم</label><input id="f-name" name="name" required autocomplete="name"></div>
@@ -291,118 +337,136 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
         </div>
         <div class="field"><label for="f-topic">موضوع</label>
           <select id="f-topic" name="topic">
-            <option>برند شخصی</option>
-            <option>ساخت ویدیو با هوش مصنوعی</option>
-            <option>کمپین KOL و اینفلوئنسر</option>
-            <option>ابزار و اتوماسیون با AI</option>
+            <option>اتوماسیون کارها با هوش مصنوعی</option>
+            <option>ساخت ابزار مخصوص کارم</option>
+            <option>تفکر خلاق و ایده‌پردازی</option>
+            <option>هوش مصنوعی برای تیم و کسب‌وکار</option>
             <option>موضوع دیگه</option>
           </select>
         </div>
         <div class="field"><label for="f-msg">یه توضیح کوتاه</label><textarea id="f-msg" name="message" required placeholder="الان کجای کاری و از مشاوره چی می‌خوای؟"></textarea></div>
         <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <button class="send" type="submit">ثبت درخواست مشاوره</button>
-        <p class="note" id="note" role="status"></p>
+        <p class="note" role="status"></p>
       </form>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="ct">
+    <div class="contact hud">
+      <span class="mono acc"><span lang="en">Campaigns · AI tools · brand collabs</span><span lang="fa">همکاری با برندها و شرکت‌ها</span></span>
+      <h2 id="ct"><span lang="en">Let's make something</span><span lang="fa">بیا یه چیز خوب بسازیم</span></h2>
+      <p class="muted"><span lang="en">Tell me what you're launching and when. I reply to every real brief.</span><span lang="fa">برای همکاری کاری و کمپین، ایمیل بزن. برای مشاوره از فرم بالا استفاده کن.</span></p>
+      <div class="mail">
+        <a href="mailto:webartzy@gmail.com" id="mail">webartzy@gmail.com</a>
+        <button class="copy" id="copy" type="button"><span lang="en">Copy</span><span lang="fa">کپی</span></button>
+      </div>
     </div>
   </section>
 
   <footer class="mono"><span><span lang="en">Artzy · lives in art</span><span lang="fa">آرتزی · توی هنر زندگی می‌کنه</span></span><span>© 2026</span></footer>
 </div>
 <script>
-/* Consultation form endpoint (FormSubmit). After you confirm the activation email,
+{
+/* Form endpoint (FormSubmit). After you confirm the activation email,
    FormSubmit sends you a random string: put it here in place of the address. */
-var FORM_ENDPOINT='https://formsubmit.co/ajax/webartzy@gmail.com';
+const FORM_ENDPOINT='https://formsubmit.co/ajax/webartzy@gmail.com';
 
-/* edit this list to add or remove work */
-var WORK=[
- {t:"FinalSay",f:"build",d:"Sep 2026",s:["Shipped","منتشر شد"],u:"https://github.com/webartzy/final-say",en:"An AI payroll agent that can't press send. AI prepares, Ledger shows, a human decides.",fa:"یه ایجنت حقوق و دستمزد که خودش نمی‌تونه دکمه‌ی ارسال رو بزنه. AI آماده می‌کنه، Ledger نشون می‌ده، آدم تصمیم می‌گیره."},
- {t:"Agent Pays Agent",f:"build",d:"Jun 2026",s:["Shipped","منتشر شد"],u:"https://x.com/heyartzy/status/2069137939330744575",en:"An agent starts a USDC payment through x402 and a human approves it on Ledger before anything moves. 6.7K views.",fa:"یه ایجنت پرداخت USDC رو با x402 شروع می‌کنه و آدم قبل از هر انتقالی روی Ledger تأییدش می‌کنه. ۶.۷ هزار بازدید."},
- {t:"AI Behavior Designer",f:"build",d:"Jul 2026",s:["Live","آنلاین"],hi:1,u:"https://ai-behavior-designer.vercel.app",en:"Design how an AI should behave before writing a single prompt. Open-source playground for builders.",fa:"قبل از نوشتن حتی یه پرامپت، طراحی کن AI چطور رفتار کنه. یه زمین بازی اوپن‌سورس برای بیلدرها."},
- {t:"Don't fade this day",f:"video",d:"Oct 2025",s:["Winner","برنده"],hi:1,u:"https://x.com/heyartzy/status/1979941155807629621",en:"A 48-second AI short film for Ledger Op3n that won the community activation. 5.3K views.",fa:"فیلم کوتاه ۴۸ ثانیه‌ای با AI برای Ledger Op3n که برنده‌ی اکتیویشن کامیونیتی شد. ۵.۳ هزار بازدید."},
- {t:"Outfit transition",f:"video",d:"Aug 2026",s:["Video","ویدیو"],u:"https://x.com/heyartzy/status/2093740845832757582",en:"A character reference and a style board turned into a full outfit-transition video with Seedance 2.5.",fa:"یه رفرنس کاراکتر و یه استایل‌بورد که با Seedance 2.5 تبدیل شد به ویدیوی ترنزیشن لباس."},
- {t:"Day 257 / 365",f:"video",d:"Sep 2026",s:["Video","ویدیو"],u:"https://x.com/heyartzy/status/2099536650875326522",en:"A cinematic daily journal clip made on ImagineArt, part of my build-in-public series.",fa:"کلیپ سینمایی ژورنال روزانه که با ImagineArt ساختم، بخشی از سری build in public."},
- {t:"AI video is a sequence, not a prompt",f:"writing",d:"Jul 2026",s:["Guide","آموزش"],u:"https://x.com/heyartzy/status/2082508629689733588",en:"Why I stopped treating AI video like one big prompt, and the shot-by-shot workflow that replaced it.",fa:"چرا دیگه ویدیوی AI رو یه پرامپت بزرگ نمی‌بینم، و ورک‌فلوی شات به شاتی که جاش رو گرفت."},
- {t:"I asked AI for my bank's number",f:"writing",d:"Sep 2026",s:["Thread","ترد"],u:"https://x.com/heyartzy/status/2103177524301709313",en:"It gave me a scammer's. How a zero-dollar attack teaches AI assistants to lie.",fa:"شماره‌ی یه کلاهبردار رو بهم داد. اینکه یه حمله‌ی بدون هزینه چطور به دستیارهای AI دروغ گفتن یاد می‌ده."},
- {t:"AI is eating software",f:"writing",d:"Mar 2026",s:["Post","پست"],u:"https://x.com/heyartzy/status/2032816831224795427",en:"Why software security might be reaching its limits, and why trust needs hardware. 1.5K views.",fa:"چرا امنیت نرم‌افزار شاید به سقفش رسیده باشه و چرا اعتماد به سخت‌افزار نیاز داره. ۱.۵ هزار بازدید."}
+/* Approved reviews only. A new review reaches your email first; to show it, add a line here:
+   {name:"Name", role:"Role or company", text:"What they wrote", lang:"fa" or "en"} */
+const REVIEWS=[
 ];
 
-/* trusted-by logos: file, name, role (en/fa), height tweak */
-var LOGOS=[
- ["ledger","Ledger","KOL campaigns","کمپین‌های KOL",30],
- ["nabulines","NabuLines","KOL manager","مدیر KOL",14],
+/* Trusted-by logos: file, name, English label, Persian label, height */
+const LOGOS=[
+ ["ledger","Ledger","Campaigns","کمپین‌ها",30],
+ ["nabulines","NabuLines","Influencer marketing","بازاریابی اینفلوئنسر",14],
  ["elevenlabs","ElevenLabs","Ambassador","سفیر",17],
- ["imagineart","ImagineArt","Creative Partner","پارتنر خلاق",22],
- ["vidu","Vidu","CPP Creator","کریتور CPP",24],
- ["manto","Manto (formerly Frameo)","Advocate","ادووکیت",24],
- ["pollo","Pollo AI","Affiliate partner","پارتنر افیلیت",22]
+ ["imagineart","ImagineArt","Creative partner","همکاری",22],
+ ["vidu","Vidu","Creator program","همکاری",24],
+ ["manto","Manto (formerly Frameo)","Advocate","همکاری",24],
+ ["pollo","Pollo AI","Partner","همکاری",22]
 ];
 
-(function(){
-  var root=document.documentElement,grid=document.getElementById('workGrid'),filter='all';
-  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function render(){
-    var fa=root.dataset.lang==='fa';
-    document.getElementById('logos').innerHTML=LOGOS.map(function(l){
-      return '<div class="logo-t hud"><img src="assets/logos/'+l[0]+'.png" alt="'+esc(l[1])+'" style="--h:'+l[4]+'px" loading="lazy"><span>'+esc(fa?l[3]:l[2])+'</span></div>';
-    }).join('');
-    grid.innerHTML=WORK.filter(function(w){return filter==='all'||w.f===filter}).map(function(w){
-      return '<a class="item hud" href="'+esc(w.u)+'" target="_blank" rel="noopener"><span class="d">'+esc(w.d)+'</span><h3 dir="ltr" style="text-align:start">'+esc(w.t)+'</h3><span class="s'+(w.hi?' hi':'')+'">'+esc(w.s[fa?1:0])+'</span><p>'+esc(fa?w.fa:w.en)+'</p></a>';
-    }).join('');
-  }
-  document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
-    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
-    filter=b.dataset.f;render();
-  })});
+/* English work list: edit to add or remove */
+const WORK=[
+ {t:"AI Behavior Designer",f:"build",d:"Jul 2026",s:"Live",hi:1,u:"https://ai-behavior-designer.vercel.app",p:"Plan how an AI assistant should behave before writing a single prompt. Free and open source."},
+ {t:"FinalSay",f:"build",d:"Sep 2026",s:"Shipped",u:"https://github.com/webartzy/final-say",p:"An AI assistant that prepares payments but can't send them. A person always makes the final call."},
+ {t:"Agent Pays Agent",f:"build",d:"Jun 2026",s:"Shipped",u:"https://x.com/heyartzy/status/2069137939330744575",p:"A demo where an AI agent asks to pay and a person approves it on a Ledger device first. 6.7K views."},
+ {t:"I asked AI for my bank's number",f:"writing",d:"Sep 2026",s:"Thread",u:"https://x.com/heyartzy/status/2103177524301709313",p:"It gave me a scammer's. What that says about trusting AI assistants."},
+ {t:"AI is eating software",f:"writing",d:"Mar 2026",s:"Post",u:"https://x.com/heyartzy/status/2032816831224795427",p:"Why software alone may not be enough to keep us safe. 1.5K views."},
+ {t:"Video is a sequence, not a prompt",f:"writing",d:"Jul 2026",s:"Guide",u:"https://x.com/heyartzy/status/2082508629689733588",p:"How I plan short videos shot by shot instead of hoping for one perfect result."},
+ {t:"Don't fade this day",f:"video",d:"Oct 2025",s:"Winner",hi:1,u:"https://x.com/heyartzy/status/1979941155807629621",p:"A 48-second short film that won a Ledger community contest. 5.3K views."},
+ {t:"Outfit transition",f:"video",d:"Aug 2026",s:"Video",u:"https://x.com/heyartzy/status/2093740845832757582",p:"A character and a style board turned into a short outfit-change video."}
+];
 
-  /* language: ?lang= in the address, then the saved choice, then the browser language */
-  function setLang(l,save){
-    root.dataset.lang=l;root.lang=l;root.dir=l==='fa'?'rtl':'ltr';
-    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
-    document.title=l==='fa'?'آرتزی · ویدیو با هوش مصنوعی، مدیر KOL، بیلدر':'Artzy · AI video creator, KOL manager, builder';
-    if(save){try{localStorage.setItem('lang',l)}catch(e){}}
-    render();
-  }
-  var q=new URLSearchParams(location.search).get('lang'),saved=null;
-  try{saved=localStorage.getItem('lang')}catch(e){}
-  var start=(q==='fa'||q==='en')?q:(saved||((navigator.language||'').toLowerCase().indexOf('fa')===0?'fa':'en'));
-  setLang(start,false);
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set,true)})});
+const root=document.documentElement;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let filter='all';
+const fa=()=>root.dataset.lang==='fa';
 
-  /* copy email */
-  document.getElementById('copy').addEventListener('click',function(){
-    var b=this,fa=root.dataset.lang==='fa',o=b.innerHTML;
-    function done(){b.textContent=fa?'کپی شد':'Copied';setTimeout(function(){b.innerHTML=o},1400)}
-    try{navigator.clipboard.writeText('webartzy@gmail.com').then(done,function(){})}catch(e){}
-  });
+function render(){
+  const isFa=fa();
+  document.getElementById('logos').innerHTML=LOGOS.map(l=>'<div class="logo-t hud"><img src="assets/logos/'+l[0]+'.png" alt="'+esc(l[1])+'" style="--h:'+l[4]+'px" loading="lazy"><span>'+esc(isFa?l[3]:l[2])+'</span></div>').join('');
+  document.getElementById('workGrid').innerHTML=WORK.filter(w=>filter==='all'||w.f===filter).map(w=>'<a class="item hud" href="'+esc(w.u)+'" target="_blank" rel="noopener"><span class="d">'+esc(w.d)+'</span><h3>'+esc(w.t)+'</h3><span class="s'+(w.hi?' hi':'')+'">'+esc(w.s)+'</span><p>'+esc(w.p)+'</p></a>').join('');
+  const revs=document.getElementById('revs');
+  revs.innerHTML=REVIEWS.length
+    ? REVIEWS.map(r=>'<figure class="rev hud" style="margin:0" dir="'+(r.lang==='fa'?'rtl':'ltr')+'"><p>'+esc(r.text)+'</p><small>'+esc(r.name)+(r.role?' · '+esc(r.role):'')+'</small></figure>').join('')
+    : '<p class="empty">'+(isFa?'هنوز نظری تأیید نشده. اولین نفر باش.':'No reviews approved yet. Be the first.')+'</p>';
+}
 
-  /* consultation form */
-  var form=document.getElementById('consultForm'),note=document.getElementById('note');
-  form.addEventListener('submit',function(e){
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  filter=b.dataset.f;render();
+}));
+
+/* language: ?lang= in the address, then the saved choice, then the browser language */
+function setLang(l,save){
+  root.dataset.lang=l;root.lang=l;root.dir=l==='fa'?'rtl':'ltr';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));
+  document.title=l==='fa'?'آرتزی · مشاوره‌ی هوش مصنوعی، اتوماسیون و تفکر خلاق':'Artzy · Creator, influencer marketing, AI and automation';
+  if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+  render();
+}
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+const q=new URLSearchParams(location.search).get('lang');
+setLang((q==='fa'||q==='en')?q:(saved||((navigator.language||'').toLowerCase().startsWith('fa')?'fa':'en')),false);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set,true)));
+
+document.getElementById('copy').addEventListener('click',function(){
+  const b=this,o=b.innerHTML;
+  try{navigator.clipboard.writeText('webartzy@gmail.com').then(()=>{b.textContent=fa()?'کپی شد':'Copied';setTimeout(()=>{b.innerHTML=o},1400)},()=>{})}catch(e){}
+});
+
+/* both forms send to your email */
+function hook(id,build,required,msgs){
+  const form=document.getElementById(id),note=form.querySelector('.note'),btn=form.querySelector('.send');
+  form.addEventListener('submit',e=>{
     e.preventDefault();
-    var d=new FormData(form);
+    const d=new FormData(form);
     if(d.get('_honey'))return;
-    if(!String(d.get('name')).trim()||!String(d.get('contact')).trim()||!String(d.get('message')).trim()){
-      note.className='note err';note.textContent='لطفاً اسم، راه ارتباطی و توضیح رو پر کن.';return;
-    }
-    var btn=form.querySelector('.send');btn.disabled=true;note.className='note';note.textContent='در حال ارسال…';
-    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({name:d.get('name'),contact:d.get('contact'),topic:d.get('topic'),message:d.get('message'),
-        _subject:'درخواست مشاوره از سایت: '+d.get('topic'),_template:'table',_captcha:'false'})})
-    .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==='false')throw new Error(j.message||'fail')})})
-    .then(function(){form.reset();note.className='note ok';note.textContent='درخواستت ثبت شد. به زودی بهت پیام می‌دم.'})
-    .catch(function(){note.className='note err';note.textContent='ارسال نشد. چند دقیقه دیگه دوباره امتحان کن.'})
-    .finally(function(){btn.disabled=false});
+    const m=msgs();
+    if(required.some(k=>!String(d.get(k)||'').trim())){note.className='note err';note.textContent=m.fill;return}
+    btn.disabled=true;note.className='note';note.textContent=m.sending;
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign(build(d),{_template:'table',_captcha:'false'}))})
+      .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)==='false')throw new Error('fail')}))
+      .then(()=>{form.reset();note.className='note ok';note.textContent=m.ok})
+      .catch(()=>{note.className='note err';note.textContent=m.err})
+      .finally(()=>{btn.disabled=false});
   });
+}
+hook('consultForm',
+  d=>({_subject:'درخواست مشاوره: '+d.get('topic'),name:d.get('name'),contact:d.get('contact'),topic:d.get('topic'),message:d.get('message')}),
+  ['name','contact','message'],
+  ()=>({fill:'لطفاً اسم، راه ارتباطی و توضیح رو پر کن.',sending:'در حال ارسال…',ok:'درخواستت ثبت شد. به زودی بهت پیام می‌دم.',err:'ارسال نشد. چند دقیقه دیگه دوباره امتحان کن.'}));
+hook('reviewForm',
+  d=>({_subject:'New review to approve',name:d.get('name'),role:d.get('role'),review:d.get('review'),ok_to_show:d.get('ok')?'yes':'no',language:root.dataset.lang}),
+  ['name','review','ok'],
+  ()=>fa()?{fill:'اسم و نظرت رو بنویس و تیک موافقت رو بزن.',sending:'در حال ارسال…',ok:'ممنون! نظرت بعد از تأیید نمایش داده می‌شه.',err:'ارسال نشد. چند دقیقه دیگه دوباره امتحان کن.'}
+         :{fill:'Add your name and review, and tick the box.',sending:'Sending…',ok:'Thanks! Your review will show once I approve it.',err:"Couldn't send. Please try again in a few minutes."});
 
-  /* profile photo looks left and right with the cursor */
-  var p=document.getElementById('pfp'),C=p.querySelector('.c'),L=p.querySelector('.l'),R=p.querySelector('.r');
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover:hover)').matches){
-    addEventListener('pointermove',function(e){
-      var b=p.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-(b.left+b.width/2))/(innerWidth/2))),a=Math.min(1,Math.abs(x)*1.6);
-      C.style.opacity=String(1-a);L.style.opacity=x<0?String(a):'0';R.style.opacity=x>0?String(a):'0';
-    });
-  }
-})();
+render();
+}
 </script>
 </body>
 </html>
