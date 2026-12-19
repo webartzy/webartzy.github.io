@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--head);-webkit-font-smoothing:antialiased;
   background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:44px 44px}
+  background-size:44px 44px;overflow-x:clip}
 html[data-lang="fa"] body{font-family:var(--fa);line-height:1.9}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -165,7 +165,8 @@ form{display:grid;gap:12px}
 .ltr-input{direction:ltr;text-align:start}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
 .check input{width:18px;height:18px;margin-top:3px;accent-color:var(--acc)}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none !important}
 .send{justify-self:start;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-family:inherit;font-weight:700;font-size:15px;padding:13px 22px;cursor:pointer;min-height:44px}
 .send[disabled]{opacity:.6;cursor:progress}
 .note{font-size:14px;min-height:1.5em}
