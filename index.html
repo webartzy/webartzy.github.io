@@ -108,7 +108,9 @@ html[data-lang="fa"] .sh h2{font-family:var(--fa);font-weight:900;letter-spacing
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:8px}
 .logo-t{display:grid;justify-items:center;align-content:center;gap:10px;padding:20px 12px 14px;text-align:center;min-height:104px}
 .logo-t img{height:var(--h,22px);width:auto;max-width:100%;opacity:.92}
-.logo-t span{font-size:12px;color:var(--muted);line-height:1.3}
+.logo-t>span:last-child{font-size:12px;color:var(--muted);line-height:1.3}
+.logo-t .lg{display:flex;align-items:center;gap:8px;direction:ltr}
+.logo-t .wm{font:600 15px var(--head);letter-spacing:.18em;color:#fff}
 
 /* views (Persian) */
 .views{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -383,7 +385,7 @@ const REVIEWS=[
 /* Trusted-by logos: file, name, English label, Persian label, height */
 const LOGOS=[
  ["ledger","Ledger","Campaigns","کمپین‌ها",30],
- ["nabulines","NabuLines","Influencer marketing","بازاریابی اینفلوئنسر",14],
+ ["nabulines","NabuLines","Influencer marketing","بازاریابی اینفلوئنسر",26,"NABULINES"],
  ["elevenlabs","ElevenLabs","Ambassador","سفیر",17],
  ["imagineart","ImagineArt","Creative partner","همکاری",22],
  ["vidu","Vidu","Creator program","همکاری",24],
@@ -410,7 +412,7 @@ const fa=()=>root.dataset.lang==='fa';
 
 function render(){
   const isFa=fa();
-  document.getElementById('logos').innerHTML=LOGOS.map(l=>'<div class="logo-t hud"><img src="assets/logos/'+l[0]+'.png" alt="'+esc(l[1])+'" style="--h:'+l[4]+'px" loading="lazy"><span>'+esc(isFa?l[3]:l[2])+'</span></div>').join('');
+  document.getElementById('logos').innerHTML=LOGOS.map(l=>'<div class="logo-t hud"><span class="lg"><img src="assets/logos/'+l[0]+'.png" alt="'+esc(l[1])+'" style="--h:'+l[4]+'px" loading="lazy">'+(l[5]?'<b class="wm">'+esc(l[5])+'</b>':'')+'</span><span>'+esc(isFa?l[3]:l[2])+'</span></div>').join('');
   document.getElementById('workGrid').innerHTML=WORK.filter(w=>filter==='all'||w.f===filter).map(w=>'<a class="item hud" href="'+esc(w.u)+'" target="_blank" rel="noopener"><span class="d">'+esc(w.d)+'</span><h3>'+esc(w.t)+'</h3><span class="s'+(w.hi?' hi':'')+'">'+esc(w.s)+'</span><p>'+esc(w.p)+'</p></a>').join('');
   document.getElementById('reviews').hidden=!REVIEWS.length;
   document.getElementById('revs').innerHTML=REVIEWS.map(r=>'<figure class="rev hud" style="margin:0" dir="'+(r.lang==='fa'?'rtl':'ltr')+'"><p>'+esc(r.text)+'</p><small>'+esc(r.name)+(r.role?' · '+esc(r.role):'')+'</small></figure>').join('');
