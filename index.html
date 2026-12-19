@@ -147,7 +147,9 @@ html[data-lang="fa"] .sh h2{font-family:var(--fa);font-weight:900;letter-spacing
 .rev{padding:18px 20px;display:grid;gap:8px}
 .rev p{font-size:16px}
 .rev small{color:var(--muted);font-size:13px}
-.empty{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+.leave{margin-top:52px;padding:16px 20px}
+.leave summary{cursor:pointer;color:var(--muted);font-size:15px;min-height:28px}
+.leave[open] summary{margin-bottom:16px;color:var(--text)}
 
 /* forms */
 .box{padding:24px;display:grid;gap:16px}
@@ -206,12 +208,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
 
   <header class="profile" id="top">
     <div class="pfp"><img src="assets/avatar.jpg" alt="Artzy"></div>
-    <span class="status mono"><span lang="en">Open for collabs</span><span lang="fa">پذیرش مشاوره</span></span>
+    <span class="status mono"><span lang="en">Open for collabs</span><span lang="fa">پذیرش مشاوره باز است</span></span>
     <h1>Art<span>zy</span></h1>
     <p class="role"><span lang="en">Creator · Influencer marketing · AI &amp; automation</span><span lang="fa">مشاور هوش مصنوعی، اتوماسیون و تفکر خلاق</span></p>
     <p class="bio">
       <span lang="en">I help companies reach the right people through creators, and I build AI tools and automations that give teams their time back.</span>
-      <span lang="fa">به آدم‌ها و کسب‌وکارها کمک می‌کنم کارهای تکراری رو با هوش مصنوعی خودکار کنن، ابزار درست رو پیدا کنن یا بسازن، و خلاق‌تر فکر کنن.</span>
+      <span lang="fa">به افراد و کسب‌وکارها کمک می‌کنم کارهای تکراری را با هوش مصنوعی خودکار کنند، ابزار مناسب را انتخاب کنند یا بسازند و خلاقانه‌تر فکر کنند.</span>
     </p>
     <div class="socials">
       <a href="https://x.com/heyartzy" target="_blank" rel="noopener" aria-label="X @heyartzy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
@@ -231,16 +233,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
 
   <!-- Persian link stack -->
   <nav class="links fa-only" aria-label="لینک‌ها">
-    <a class="link hud main" href="#consult"><span class="n">01</span><span class="t"><b>رزرو مشاوره</b><small>اتوماسیون، ساخت ابزار، تفکر خلاق</small></span><span class="go">→</span></a>
-    <a class="link hud" href="#services"><span class="n">02</span><span class="t"><b>چه کمکی می‌کنم</b><small>چهار مسیر مشاوره</small></span><span class="go">↓</span></a>
-    <a class="link hud" href="#reviews"><span class="n">03</span><span class="t"><b>نظرات</b><small>تجربه‌ی کسایی که باهام کار کردن</small></span><span class="go">↓</span></a>
-    <a class="link hud" href="https://x.com/heyartzy" target="_blank" rel="noopener"><span class="n">04</span><span class="t"><b>پست‌های جدید در X</b><small>چیزهایی که می‌سازم و بهشون فکر می‌کنم</small></span><span class="go">↗</span></a>
+    <a class="link hud main" href="#consult"><span class="n">01</span><span class="t"><b>رزرو مشاوره</b><small>اتوماسیون، ساخت ابزار اختصاصی، تفکر خلاق</small></span><span class="go">→</span></a>
+    <a class="link hud" href="#services"><span class="n">02</span><span class="t"><b>خدمات مشاوره</b><small>چهار حوزه‌ی تخصصی</small></span><span class="go">↓</span></a>
+    <a class="link hud" href="#contact"><span class="n">03</span><span class="t"><b>همکاری با شرکت‌ها</b><small>کمپین و پروژه‌ی تجاری</small></span><span class="go">↓</span></a>
+    <a class="link hud" href="https://x.com/heyartzy" target="_blank" rel="noopener"><span class="n">04</span><span class="t"><b>پست‌های جدید در X</b><small>پروژه‌ها و دیدگاه‌ها</small></span><span class="go">↗</span></a>
   </nav>
 
   <div class="stats">
     <div class="stat hud"><b>57</b><span><span lang="en">influencer campaigns</span><span lang="fa">کمپین بازاریابی با اینفلوئنسرها</span></span></div>
     <div class="stat hud"><b>7.6M+</b><span><span lang="en">campaign views</span><span lang="fa">بازدید کمپین‌ها</span></span></div>
-    <div class="stat hud"><b>200+</b><span><span lang="en">creators worked with</span><span lang="fa">کریتور همکار</span></span></div>
+    <div class="stat hud"><b>200+</b><span><span lang="en">creators worked with</span><span lang="fa">تولیدکننده‌ی محتوای همکار</span></span></div>
     <div class="stat hud"><b>2021</b><span><span lang="en">creating since</span><span lang="fa">تولید محتوا از</span></span></div>
   </div>
 
@@ -249,29 +251,35 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
     <div class="logos" id="logos"></div>
   </section>
 
+  <!-- Reviews: the section shows only once REVIEWS (in the script) has at least one entry -->
+  <section id="reviews" aria-labelledby="rv" hidden>
+    <div class="sh"><h2 id="rv"><span lang="en">What people say</span><span lang="fa">نظر همکاران</span></h2></div>
+    <div class="revs" id="revs"></div>
+  </section>
+
   <!-- Persian: views -->
   <section class="fa-only" aria-labelledby="vw">
     <div class="sh"><h2 id="vw">دیدگاه من</h2></div>
     <ul class="views">
-      <li class="hud"><b>اول مسئله، بعد ابزار.</b> ابزاری که یه مشکل واقعی رو حل نکنه، فقط یه ترند دیگه‌ست.</li>
-      <li class="hud"><b>هوش مصنوعی جای فکر کردن رو نمی‌گیره.</b> وقتت رو آزاد می‌کنه که روی کارهای مهم‌تر فکر کنی.</li>
-      <li class="hud"><b>کمتر، ولی دقیق‌تر.</b> یه اتوماسیون درست بیشتر از ده تا ابزار نیمه‌کاره ارزش داره.</li>
+      <li class="hud"><b>اول مسئله، بعد ابزار.</b> ابزاری که مشکل واقعی را حل نکند، فقط یک ترند دیگر است.</li>
+      <li class="hud"><b>هوش مصنوعی جای فکر کردن را نمی‌گیرد.</b> زمان شما را برای تصمیم‌های مهم‌تر آزاد می‌کند.</li>
+      <li class="hud"><b>کمتر، اما دقیق‌تر.</b> یک اتوماسیون درست، از ده ابزار نیمه‌کاره ارزشمندتر است.</li>
     </ul>
   </section>
 
   <section id="services" aria-labelledby="sv">
-    <div class="sh"><h2 id="sv"><span lang="en">What I can do for you</span><span lang="fa">چه کمکی می‌کنم</span></h2></div>
+    <div class="sh"><h2 id="sv"><span lang="en">What I can do for you</span><span lang="fa">خدمات مشاوره</span></h2></div>
     <div class="services en-only">
       <div class="svc hud"><span class="k">01</span><h3>Influencer campaigns</h3><p>The right creators, clear briefs, content review, posting schedule and reporting, end to end.</p></div>
       <div class="svc hud"><span class="k">02</span><h3>AI automation &amp; tools</h3><p>I find the repetitive work in your team and automate it, or build the small tool you actually need.</p></div>
-      <div class="svc hud"><span class="k">03</span><h3>Creator collabs</h3><p>I use your product for real and explain it in my own voice. Always marked as sponsored.</p></div>
+      <div class="svc hud"><span class="k">03</span><h3>Creator collabs</h3><p>I use your product in real work and present it in my own voice to an engaged audience.</p></div>
       <div class="svc hud"><span class="k">04</span><h3>Creative direction</h3><p>Concepts, storyboards and short videos that tell your story clearly.</p></div>
     </div>
     <div class="services fa-only">
-      <div class="svc hud"><span class="k">01</span><h3>اتوماسیون با هوش مصنوعی</h3><p>کارهای تکراری تیم یا کسب‌وکارت رو پیدا می‌کنیم و خودکارشون می‌کنیم، تا وقت برای کارهای مهم‌تر بمونه.</p></div>
-      <div class="svc hud"><span class="k">02</span><h3>ساخت ابزار درست</h3><p>اگه ابزار آماده جواب نمی‌ده، ابزار مخصوص کار خودت رو طراحی می‌کنیم و می‌سازیم؛ ساده و کاربردی.</p></div>
-      <div class="svc hud"><span class="k">03</span><h3>تفکر خلاق</h3><p>یاد می‌گیری با کمک هوش مصنوعی ایده بسازی، مسئله رو از زاویه‌ی تازه ببینی و سریع‌تر تصمیم بگیری.</p></div>
-      <div class="svc hud"><span class="k">04</span><h3>هوش مصنوعی برای کسب‌وکار</h3><p>انتخاب ابزارهای درست برای تیمت، و یه نقشه‌ی ساده که بدونی از کجا شروع کنی.</p></div>
+      <div class="svc hud"><span class="k">01</span><h3>اتوماسیون با هوش مصنوعی</h3><p>کارهای تکراری تیم و کسب‌وکار شما را شناسایی و خودکار می‌کنیم تا زمان بیشتری برای کارهای مهم بماند.</p></div>
+      <div class="svc hud"><span class="k">02</span><h3>ساخت ابزار اختصاصی</h3><p>اگر ابزارهای آماده پاسخگوی نیاز شما نیستند، ابزاری ساده و کاربردی متناسب با کارتان طراحی و ساخته می‌شود.</p></div>
+      <div class="svc hud"><span class="k">03</span><h3>تفکر خلاق</h3><p>با کمک هوش مصنوعی ایده‌پردازی کنید، مسئله‌ها را از زاویه‌ای تازه ببینید و سریع‌تر تصمیم بگیرید.</p></div>
+      <div class="svc hud"><span class="k">04</span><h3>هوش مصنوعی برای کسب‌وکار</h3><p>انتخاب ابزارهای مناسب برای تیم شما و یک نقشه‌ی راه روشن برای شروع.</p></div>
     </div>
   </section>
 
@@ -300,51 +308,31 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
     </ol>
   </section>
 
-  <!-- Reviews (both languages) -->
-  <section id="reviews" aria-labelledby="rv">
-    <div class="sh"><h2 id="rv"><span lang="en">What people say</span><span lang="fa">نظرات</span></h2></div>
-    <div class="revs" id="revs"></div>
-    <div class="box hud">
-      <p class="muted"><span lang="en">Worked with me? Leave a short review. I read each one before it shows here.</span><span lang="fa">با هم کار کردیم؟ یه نظر کوتاه بنویس. هر نظر رو خودم می‌خونم و بعد از تأیید اینجا میاد.</span></p>
-      <form id="reviewForm" novalidate>
-        <div class="row2">
-          <div class="field"><label for="r-name"><span lang="en">Name</span><span lang="fa">اسم</span></label><input id="r-name" name="name" required autocomplete="name"></div>
-          <div class="field"><label for="r-role"><span lang="en">Role or company (optional)</span><span lang="fa">سمت یا شرکت (اختیاری)</span></label><input id="r-role" name="role"></div>
-        </div>
-        <div class="field"><label for="r-text"><span lang="en">Your review</span><span lang="fa">نظرت</span></label><textarea id="r-text" name="review" required></textarea></div>
-        <label class="check"><input type="checkbox" id="r-ok" name="ok"><span><span lang="en">I'm fine with this review and my name being shown on this site.</span><span lang="fa">موافقم این نظر با اسمم روی سایت نمایش داده بشه.</span></span></label>
-        <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
-        <button class="send" type="submit"><span lang="en">Send review</span><span lang="fa">ارسال نظر</span></button>
-        <p class="note" role="status"></p>
-      </form>
-    </div>
-  </section>
 
   <!-- Persian: consultation -->
   <section id="consult" class="fa-only" aria-labelledby="cs">
     <div class="sh"><h2 id="cs">رزرو مشاوره</h2></div>
-    <p class="lead">برای اتوماسیون کارها، ساخت ابزار مخصوص خودت، یا اینکه یاد بگیری با هوش مصنوعی خلاق‌تر فکر کنی.</p>
+    <p class="lead">برای خودکارسازی فرایندها، ساخت ابزار اختصاصی یا به‌کارگیری خلاقانه‌ی هوش مصنوعی در کار شما.</p>
     <ol class="steps">
-      <li class="hud"><b>۱</b>فرم رو پر می‌کنی</li>
-      <li class="hud"><b>۲</b>یه گفتگوی کوتاه برای شناخت مسئله</li>
-      <li class="hud"><b>۳</b>جلسه‌ی مشاوره و یه نقشه‌ی عملی</li>
+      <li class="hud"><b>۱. ثبت درخواست</b>فرم زیر را تکمیل کنید.</li>
+      <li class="hud"><b>۲. گفت‌وگوی اولیه</b>نیاز و هدف شما را دقیق بررسی می‌کنیم.</li>
+      <li class="hud"><b>۳. جلسه‌ی مشاوره</b>با یک برنامه‌ی اجرایی روشن جلسه را ترک می‌کنید.</li>
     </ol>
     <div class="box hud">
       <form id="consultForm" novalidate>
         <div class="row2">
-          <div class="field"><label for="f-name">اسم</label><input id="f-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="f-name">نام</label><input id="f-name" name="name" required autocomplete="name"></div>
           <div class="field"><label for="f-contact">ایمیل یا آیدی تلگرام</label><input id="f-contact" name="contact" class="ltr-input" required placeholder="@username"></div>
         </div>
         <div class="field"><label for="f-topic">موضوع</label>
           <select id="f-topic" name="topic">
-            <option>اتوماسیون کارها با هوش مصنوعی</option>
-            <option>ساخت ابزار مخصوص کارم</option>
+            <option>خودکارسازی فرایندها با هوش مصنوعی</option>
+            <option>طراحی و ساخت ابزار اختصاصی</option>
             <option>تفکر خلاق و ایده‌پردازی</option>
-            <option>هوش مصنوعی برای تیم و کسب‌وکار</option>
-            <option>موضوع دیگه</option>
+            <option>به‌کارگیری هوش مصنوعی در کسب‌وکار</option>
           </select>
         </div>
-        <div class="field"><label for="f-msg">یه توضیح کوتاه</label><textarea id="f-msg" name="message" required placeholder="الان کجای کاری و از مشاوره چی می‌خوای؟"></textarea></div>
+        <div class="field"><label for="f-msg">شرح کوتاه</label><textarea id="f-msg" name="message" required placeholder="در چه مرحله‌ای هستید و از مشاوره چه انتظاری دارید؟"></textarea></div>
         <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <button class="send" type="submit">ثبت درخواست مشاوره</button>
         <p class="note" role="status"></p>
@@ -355,8 +343,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
   <section id="contact" aria-labelledby="ct">
     <div class="contact hud">
       <span class="mono acc"><span lang="en">Campaigns · AI tools · brand collabs</span><span lang="fa">همکاری با برندها و شرکت‌ها</span></span>
-      <h2 id="ct"><span lang="en">Let's make something</span><span lang="fa">بیا یه چیز خوب بسازیم</span></h2>
-      <p class="muted"><span lang="en">Tell me what you're launching and when. I reply to every real brief.</span><span lang="fa">برای همکاری کاری و کمپین، ایمیل بزن. برای مشاوره از فرم بالا استفاده کن.</span></p>
+      <h2 id="ct"><span lang="en">Let's make something</span><span lang="fa">بیایید چیزی ارزشمند بسازیم</span></h2>
+      <p class="muted"><span lang="en">Share what you're launching and your timeline.</span><span lang="fa">برای همکاری‌های تجاری و کمپین از طریق ایمیل در ارتباط باشید.</span></p>
       <div class="mail">
         <a href="mailto:webartzy@gmail.com" id="mail">webartzy@gmail.com</a>
         <button class="copy" id="copy" type="button"><span lang="en">Copy</span><span lang="fa">کپی</span></button>
@@ -364,7 +352,22 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
     </div>
   </section>
 
-  <footer class="mono"><span><span lang="en">Artzy · lives in art</span><span lang="fa">آرتزی · توی هنر زندگی می‌کنه</span></span><span>© 2026</span></footer>
+  <details class="leave hud" id="leave">
+    <summary><span lang="en">Worked with me? Share your experience</span><span lang="fa">با هم همکاری داشته‌ایم؟ تجربه‌ی خود را بنویسید</span></summary>
+    <form id="reviewForm" novalidate>
+      <div class="row2">
+        <div class="field"><label for="r-name"><span lang="en">Name</span><span lang="fa">نام</span></label><input id="r-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="r-role"><span lang="en">Role or company (optional)</span><span lang="fa">سمت یا شرکت (اختیاری)</span></label><input id="r-role" name="role"></div>
+      </div>
+      <div class="field"><label for="r-text"><span lang="en">Your experience</span><span lang="fa">تجربه‌ی همکاری</span></label><textarea id="r-text" name="review" required></textarea></div>
+      <label class="check"><input type="checkbox" id="r-ok" name="ok"><span><span lang="en">You may show this with my name on the site.</span><span lang="fa">با نمایش این متن همراه با نام من در سایت موافقم.</span></span></label>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <button class="send" type="submit"><span lang="en">Send</span><span lang="fa">ارسال</span></button>
+      <p class="note" role="status"></p>
+    </form>
+  </details>
+
+  <footer class="mono"><span><span lang="en">Artzy · lives in art</span><span lang="fa">آرتزی · زندگی در هنر</span></span><span>© 2026</span></footer>
 </div>
 <script>
 {
@@ -372,7 +375,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
    FormSubmit sends you a random string: put it here in place of the address. */
 const FORM_ENDPOINT='https://formsubmit.co/ajax/webartzy@gmail.com';
 
-/* Approved reviews only. A new review reaches your email first; to show it, add a line here:
+/* Reviews shown on the site. New ones reach your email first; to show one, add a line here:
    {name:"Name", role:"Role or company", text:"What they wrote", lang:"fa" or "en"} */
 const REVIEWS=[
 ];
@@ -409,10 +412,8 @@ function render(){
   const isFa=fa();
   document.getElementById('logos').innerHTML=LOGOS.map(l=>'<div class="logo-t hud"><img src="assets/logos/'+l[0]+'.png" alt="'+esc(l[1])+'" style="--h:'+l[4]+'px" loading="lazy"><span>'+esc(isFa?l[3]:l[2])+'</span></div>').join('');
   document.getElementById('workGrid').innerHTML=WORK.filter(w=>filter==='all'||w.f===filter).map(w=>'<a class="item hud" href="'+esc(w.u)+'" target="_blank" rel="noopener"><span class="d">'+esc(w.d)+'</span><h3>'+esc(w.t)+'</h3><span class="s'+(w.hi?' hi':'')+'">'+esc(w.s)+'</span><p>'+esc(w.p)+'</p></a>').join('');
-  const revs=document.getElementById('revs');
-  revs.innerHTML=REVIEWS.length
-    ? REVIEWS.map(r=>'<figure class="rev hud" style="margin:0" dir="'+(r.lang==='fa'?'rtl':'ltr')+'"><p>'+esc(r.text)+'</p><small>'+esc(r.name)+(r.role?' · '+esc(r.role):'')+'</small></figure>').join('')
-    : '<p class="empty">'+(isFa?'هنوز نظری تأیید نشده. اولین نفر باش.':'No reviews approved yet. Be the first.')+'</p>';
+  document.getElementById('reviews').hidden=!REVIEWS.length;
+  document.getElementById('revs').innerHTML=REVIEWS.map(r=>'<figure class="rev hud" style="margin:0" dir="'+(r.lang==='fa'?'rtl':'ltr')+'"><p>'+esc(r.text)+'</p><small>'+esc(r.name)+(r.role?' · '+esc(r.role):'')+'</small></figure>').join('');
 }
 
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
@@ -458,12 +459,12 @@ function hook(id,build,required,msgs){
 hook('consultForm',
   d=>({_subject:'درخواست مشاوره: '+d.get('topic'),name:d.get('name'),contact:d.get('contact'),topic:d.get('topic'),message:d.get('message')}),
   ['name','contact','message'],
-  ()=>({fill:'لطفاً اسم، راه ارتباطی و توضیح رو پر کن.',sending:'در حال ارسال…',ok:'درخواستت ثبت شد. به زودی بهت پیام می‌دم.',err:'ارسال نشد. چند دقیقه دیگه دوباره امتحان کن.'}));
+  ()=>({fill:'لطفاً نام، راه ارتباطی و شرح درخواست را وارد کنید.',sending:'در حال ارسال…',ok:'درخواست شما ثبت شد. به‌زودی با شما تماس می‌گیرم.',err:'ارسال انجام نشد. لطفاً چند دقیقه‌ی دیگر دوباره تلاش کنید.'}));
 hook('reviewForm',
   d=>({_subject:'New review to approve',name:d.get('name'),role:d.get('role'),review:d.get('review'),ok_to_show:d.get('ok')?'yes':'no',language:root.dataset.lang}),
   ['name','review','ok'],
-  ()=>fa()?{fill:'اسم و نظرت رو بنویس و تیک موافقت رو بزن.',sending:'در حال ارسال…',ok:'ممنون! نظرت بعد از تأیید نمایش داده می‌شه.',err:'ارسال نشد. چند دقیقه دیگه دوباره امتحان کن.'}
-         :{fill:'Add your name and review, and tick the box.',sending:'Sending…',ok:'Thanks! Your review will show once I approve it.',err:"Couldn't send. Please try again in a few minutes."});
+  ()=>fa()?{fill:'لطفاً نام و متن خود را وارد کنید و گزینه‌ی موافقت را تیک بزنید.',sending:'در حال ارسال…',ok:'سپاسگزارم. متن شما ثبت شد.',err:'ارسال انجام نشد. لطفاً چند دقیقه‌ی دیگر دوباره تلاش کنید.'}
+         :{fill:'Please add your name and text, and tick the box.',sending:'Sending…',ok:'Thank you. Your message was sent.',err:"Couldn't send. Please try again in a few minutes."});
 
 render();
 }
